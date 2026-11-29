@@ -1,6 +1,6 @@
 # play.techkwiz.com — agent guide
 
-Next.js 15.5 App Router quiz (`techkwiz-quiz-app-v3`) at https://play.techkwiz.com, on Vercel. Sister of the WordPress blog https://techkwiz.com. Goal: AdSense revenue from US/UK/CA/AU readers while the account stays compliant. Ads are off.
+Next.js 15.5 App Router quiz (`techkwiz-quiz-app-v3`) at https://play.techkwiz.com, on Vercel. Sister of the WordPress blog https://techkwiz.com; quizzes are being folded into techkwiz.com as native, crawlable quiz blocks (plan: quiz-merge-plan, 29 Nov 2026), and play links back to the articles behind its answers. Goal: AdSense revenue from US/UK/CA/AU readers while the account stays compliant. Ads are off.
 
 This file is the source of truth. Detail is in `docs/ai/`.
 
@@ -68,16 +68,16 @@ Do not run `npm run pm2:*` here. Jest ignores `src/__tests__/visual/`; that fold
 - No ads in the logo, the “TechKwiz” wordmark, or `UnifiedNavigation`.
 - Check UI at 360, 390, 412, 430, 768, 1024, 1366, and 1920. Playwright projects are 375, 768, and 1280 only.
 - Speed matters. This build: `/` first-load JS 248 kB, `/quiz/[category]` 245 kB, shared 175 kB. `layout.tsx` loads Inter via `next/font` (`display: 'swap'`). `globals.css` also `@import`s Inter. Do not add another font loader.
-- Spec, small change, test, review, PR. Do not merge. The owner reviews.
+- Spec, small change, test, review, PR. Merge only after lint, Jest, build and a Vercel preview check pass, then verify production (owner approval t527u, 29 Nov 2026).
 - Never commit secrets. AdSense API use is read-only. Do not change Auto ads, Privacy & messaging, or site-review settings.
-- PR **#10** (`fix/play-guest-flow-layout`, draft, open) stays unmerged and untouched. Do not push that branch, rebase it, or close it.
+- PR **#10** (free guest play, layout stability) was merged on 29 Nov 2026.
 - Audience is general 13+, not child-directed.
 - Contact is only `techkwiz@gmail.com` (`CONTACT_EMAIL`). Do not invent another mailbox or a street address.
 - Legal pages use `LEGAL_LAST_UPDATED` (`13 November 2026`), not `new Date()`.
 
 ## Shipping
 
-Branch from `main`. PR body lists `npm run lint`, `npx jest --watchman=false --forceExit`, and `npm run build`. For UI, name which of the eight widths you checked. Do not merge.
+Branch from `main`. PR body lists `npm run lint`, `npx jest --watchman=false --forceExit`, and `npm run build`. For UI, name which of the eight widths you checked. Merge only after lint, Jest, build and a Vercel preview check pass, then verify production (owner approval t527u, 29 Nov 2026).
 
 ## Deep docs
 

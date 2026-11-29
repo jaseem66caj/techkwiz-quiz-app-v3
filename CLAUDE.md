@@ -8,5 +8,5 @@ Tool preferences for Claude Code:
 - Dev server is `npm run dev` on `http://127.0.0.1:3002`.
 - Keep edits small. Do not reformat unrelated files. Do not commit `.env*`, `coverage/`, or `.next/`.
 - Ads stay off. Do not change `AdBanner`, `RewardedAdOptIn`, or `adSettings.enabled` unless the task is an owner-approved ads PR.
-- Open a pull request for review. Do not merge. Leave PR #10 (`fix/play-guest-flow-layout`) untouched.
+- Open a pull request. Merge only after lint, Jest, build and a Vercel preview check pass, then verify production (owner approval t527u, 29 Nov 2026).
 - For a quiz-bank edit, follow `.agents/skills/revise-quiz-content/SKILL.md`.

@@ -2,7 +2,7 @@
 
 ## Overview
 
-play.techkwiz.com is Jaseem’s free browser quiz (package `techkwiz-quiz-app-v3`). The business goal is AdSense revenue from Tier-1 traffic (United States, United Kingdom, Canada, Australia) on honest quiz pages. The WordPress how-to site https://techkwiz.com is a separate property. This repo does not publish those articles.
+play.techkwiz.com is Jaseem’s free browser quiz (package `techkwiz-quiz-app-v3`). The business goal is AdSense revenue from Tier-1 traffic (United States, United Kingdom, Canada, Australia) on honest quiz pages. The WordPress how-to site https://techkwiz.com is the main property; from 29 Nov 2026 its quizzes are native WordPress blocks, and this app links back to those articles. This repo does not publish the articles.
 
 Ads on Play are off as of 13 Nov 2026: `AdBanner` returns `null`, and `DEFAULT_REWARD_CONFIG.adSettings.enabled` is `false`. They stay off until pages are fast enough, a Google-certified CMP is in place for EEA/UK/Switzerland, and a reviewed PR implements H5 Games ads (`adBreak()`).
 
@@ -13,7 +13,7 @@ The account earns from AdSense only if pages stay policy-safe and useful. Curren
 ## Users
 
 - Players: general audience, 13 and older, not a child-directed site. They play a short round in the browser, optionally save a display name on the device, and earn virtual coins.
-- Owner: Jaseem reviews every PR. Agents open PRs and stop. They do not merge.
+- Owner: Jaseem. Merge only after lint, Jest, build and a Vercel preview check pass, then verify production (owner approval t527u, 29 Nov 2026).
 - Agents: implement small, tested changes against `AGENTS.md`.
 
 ## What ships today (MVP)
@@ -53,8 +53,8 @@ The account earns from AdSense only if pages stay policy-safe and useful. Curren
 
 ## Key decisions agents must not reopen
 
-- Changes land as a PR for owner review. Agents do not merge.
-- PR #10 stays open, unmerged, and unmodified.
+- Changes land as a PR. Merge only after lint, Jest, build and a Vercel preview check pass, then verify production (owner approval t527u, 29 Nov 2026).
+- PR #10 merged 29 Nov 2026.
 - Layout checks use widths 360, 390, 412, 430, 768, 1024, 1366, 1920 even though Playwright only defines 375, 768, and 1280.
 - Work in small steps: spec, change, test (`npm run lint`, `npx jest --watchman=false --forceExit`, `npm run build`), review, PR. UI work includes a page-speed look (`npm run analyze` when the bundle grows) and a browser pass on the routes that share the changed component.
 
